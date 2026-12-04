@@ -51,7 +51,7 @@ export default function DemSoireePage() {
       <section className="px-6 py-16 md:px-12 lg:px-16 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <Link
-            href="/events"
+            href="/#events"
             className="font-mono text-xs font-bold uppercase tracking-widest text-navy transition-colors duration-150 hover:text-red"
           >
             All events
@@ -277,21 +277,6 @@ export default function DemSoireePage() {
                   className={`mt-4 ${buttonRed}`}
                 >
                   Take the survey
-                </a>
-              </div>
-              <div className="border-l-2 border-navy pl-5">
-                <h3 className="text-lg font-bold text-navy">Join the team</h3>
-                <p className="mt-1 text-base font-light leading-relaxed text-navy">
-                  Round 2 hiring is coming up, with roles across several
-                  departments.
-                </p>
-                <a
-                  href={demSoiree.hiringHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`mt-4 ${buttonNavy}`}
-                >
-                  Apply for Round 2
                 </a>
               </div>
             </div>

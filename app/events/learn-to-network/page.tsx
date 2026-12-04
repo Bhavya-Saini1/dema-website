@@ -39,14 +39,6 @@ export default function LearnToNetworkPage() {
                 3140. Open to all UTM students. Seats are limited, so register
                 first.
               </p>
-              <a
-                href={learnToNetwork.rsvpHref}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-8 inline-block rounded-none border border-red bg-red px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
-              >
-                Register
-              </a>
             </div>
 
             <div className="border border-navy bg-neutral-50 p-6 lg:col-span-5">
