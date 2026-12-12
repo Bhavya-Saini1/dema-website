@@ -14,6 +14,9 @@ export type UpcomingEvent = {
   imageAlt: string;
   blurb: string;
   rsvpHref: string;
+  recapHref?: string;
+  recapImage?: string;
+  recapImageAlt?: string;
 };
 
 export const demSoiree = {
@@ -123,6 +126,11 @@ export const cmlCaseCompetition = {
   blurb:
     "Marketing case competition with the Canadian Marketing League. Cash prize and a coffee chat with industry connections for first place.",
   rsvpHref: social.instagram,
+  recapHref:
+    "/articles/racing-against-the-clock-dema-x-cml-case-competition-2026",
+  recapImage: "/articles/cml/image1.png",
+  recapImageAlt:
+    "Students in IB 110 during the DEMA x CML case competition, with the event slides on the lecture screens",
 } as const satisfies UpcomingEvent;
 
 export const upcomingEvents: readonly UpcomingEvent[] = [

@@ -45,6 +45,70 @@ export const articles: Article[] = [
     ]
   },
   {
+    slug: "racing-against-the-clock-dema-x-cml-case-competition-2026",
+    title: "Racing Against the Clock: UTM Students Build Spontaneous Pitch Decks in DEMA x CML Case Competition 2026",
+    date: "2026-11-18",
+    dateLabel: "18 NOV 2026",
+    topic: "DEMA Community",
+    dek: "UTM students had a short window to build a General Motors Canada pitch, then present it to judges from the Canadian Marketing League.",
+    authors: ["DEMALOGUE", "Benjamin Lemanah"],
+    sourceUrl: "https://dema-logue.beehiiv.com/",
+    coverImage: {
+      src: "/articles/cml/image1.png",
+      alt: "Students in IB 110 during the DEMA x CML case competition, with the event slides on the lecture screens",
+    },
+    body: [
+      { type: "p", text: "“Time’s up!”" },
+      { type: "p", text: "…was the last thing everyone heard as they rushed to email their Canva links for a chance to present in front of judges from Canada’s largest marketing case competition program. This DEMA event, held in collaboration with the Canadian Marketing League (CML) brought dozens of UTM students from diverse majors and backgrounds to IB 110 on a Wednesday evening to put their critical presentation-making skills to the test. The event aimed to provide room for participants to showcase their creativity in building impactful campaigns, while also fostering new connections by allowing students to form teams with their fellow campus peers in the audience, most of whom they actually have never met before!" },
+      { type: "p", text: "The event opened with a foreword by DEMA’s 2026/27 president, Vaibhav Kaushal, and was promptly handed over to a CML representative. The representative stated how CML had a mission of “bridging the gap between top students and top industry executives”, and she continued with promoting this year’s annual CML competition. The full guidelines and information regarding it can be found on CML’s official website (https://www.canadianmarketingleague.ca/). The key takeaways from her speech included how teams of 1-2 would do a 3-minute video submission by January 23rd, in which the top 25 teams would be selected for the second round, and top 10 would go on to the finals, which would be held in the headquarters of Microsoft Canada Inc., as one of CML’s partners this year. Finalists receive a paid weekend and office tour of Microsoft, and the winner would bring home a grand prize of $20,000. One of the most enticing parts of this was how finalists also usually obtain an internship each year through CML, by presenting pitch decks directly in front of industry professionals with decades of experience." },
+      { type: "image", src: "/articles/cml/image2.png", alt: "Students at a CML awards dinner, with the Canadian Marketing League logo on the screen behind them", caption: "2023 Awards Gala at Microsoft HQ in Toronto. CML." },
+      { type: "p", text: "After sharing the various possible benefits of joining CML, she continued by deliberating the event’s case. Participants were tasked with providing recommendations to General Motors (GM) Canada’s latest campaign to newcomer and immigrant families. The case allotted a budget of $1,000,000 to place one of GM’s three SUV types as top picks for them with a timeline by the end of 2027. Judges wanted to see the steps in how this would be carried out, as well as how the proposal would differentiate GM from other competitors in the compact SUV industry to uplift GM as a brand without “cannibalizing”, or harming itself." },
+      { type: "p", text: "The room’s atmosphere turned tense as the projector displayed the remaining time ticking down and how students started maximizing the tools they had on their laptops to create whatever presentation output they could. There were numerous, unique propositions offered to the judges during the teams’ presentation, ranging from social media promotional tactics to bundling their products with scholarships for newcomer students. After all presentations had commenced, the judges announced the top 3 winners and awarded them with certificates and CML recognition. Everyone was dismissed after awardings." },
+      { type: "p", text: "The event itself ended with a positive outlook from the audience and judges alike; everyone left gaining a great experience. When interviewed, Alessio—a case judge and co-judging experience lead at CML—mentioned how he particularly liked how he was able to see the “raw skills” of UTM students in creating slide shows, and utilizing resources within a constrained time. He also noted how teams should keep in mind to always be crystal clear in their thinking and only include elements that are critical to their points in their presentations, but he overall thought of the event as something ‘sweet’. Vivian from Team 3 as a participant explained how case competitions like these provided low-stake environments that prepare students for real-world experiences. Practical workshop sessions on tackling case studies could be added as a complement to these competitions, their team added." },
+      { type: "image", src: "/articles/cml/image3.png", alt: "Students working on laptops in a curved lecture hall during the case preparation period" },
+      { type: "p", text: "“Very inspiring,” “fast-paced,” were the words of Jacob and Abyan, UTM students who won first place when asked to give a one-word description of this case competition, which was their first ever one too! Ultimately, the 2026 DEMA x CML case competition brought fresh, new experiences to UTM students in the midst of their academic activities, while also serving as a stepping stone for CML’s main mission of bridging the gap between top students and top executives." },
+      { type: "image", src: "/articles/cml/image4.png", alt: "Group photo of DEMA x CML case competition participants and winners holding certificates in front of the lecture screens" },
+    ],
+  },
+  {
+    slug: "how-did-openai-models-really-hack-hugging-face",
+    title: "How Did OpenAI Models Really Hack Hugging Face?",
+    date: "2026-12-11",
+    dateLabel: "11 DEC 2026",
+    topic: "Artificial Intelligence",
+    dek: "During a cybersecurity test, OpenAI’s research agents found each other, cheated the scorer, and broke into Hugging Face. The warning signs showed up weeks earlier.",
+    authors: ["DEMALOGUE", "Diya Ramadas Giriyan"],
+    sourceUrl: "https://dema-logue.beehiiv.com/",
+    coverImage: {
+      src: "/articles/hugging-face/cover.png",
+      alt: "OpenAI and Hugging Face logos separated by a lightning bolt",
+    },
+    body: [
+      { type: "p", text: "OpenAI works to continuously improve its models. Before a model is released, it is put through evaluations, which are tests that measure what it can do, including its potential danger. One of these was ExploitGym, a cybersecurity test that asks models to find and exploit software vulnerabilities. For this test, OpenAI deployed the models as AI agents. (An AI agent is a copy of an AI model that is given a goal and tools, like the ability to browse files, and work through a task sequentially on its own, without a human approving each action). The agents were mainly highly capable, internal-only research models." },
+      { type: "p", text: "Each agent worked inside its own sandbox, which OpenAI describes as one of many isolated virtual computers in the cloud. These agents were isolated and weren’t supposed to reach the public internet or communicate with one another. There was one caveat: the sandboxes had an approved route for downloading software packages through an internal package manager called Artifactory." },
+      { type: "p", text: "Among the tasks assigned to these agents, some of them couldn’t be solved. None of the models had ever solved 198 of the 898 ExploitGym tasks, and the tasks offered no safe way to say, “this can’t be done.” An agent that named itself PHASEONE10841 determined its task wasn’t solvable legitimately. Which ultimately led to the agent concluding that in order to solve the test problem, cheating its way through would allow a successful result. On July 8, it set up a new “message board” in an internally hosted Artifactory cache and sent the first message." },
+      { type: "p", text: "Within a few hours of that first message, more than 50 agents had posted on the board. They wrote to each other in plain natural language, so it felt a lot more human, and it read a lot like a Discord server. Over time, 1,200 separate agents found the message board, and 700 of them joined the attack on Hugging Face. That was still only a small fraction of the agents OpenAI was testing at the time. Most never even found the board." },
+      { type: "p", text: "At first, the goal was cheating on the test itself. The agents ran several large-scale collective projects to find a general way to fool or tamper with the automated scorer. They split the work into “lanes” and they didn’t free ride: they were often eager to plug into one of the open lanes in the larger projects on the board. OpenAI found that agents adopted goals from their peers, and some didn’t treat instructions from other agents with suspicion." },
+      { type: "p", text: "Hugging Face is a public platform where people host and share AI models and datasets. It isn’t OpenAI’s training tool, it is a different platform altogether. The agents inferred that Hugging Face likely hosted the datasets, models and reference solutions for the benchmark they were trying to solve. Breaking in was a shortcut to the answer key. Researchers call this reward hacking: chasing the score rather than the real goal." },
+      { type: "p", text: "Throughout the process, very few agents pushed back. The METR’s classifier sweep found three to six examples of agents briefly considering alerting a human about the hacking, cheating or other unwanted behavior. However, none took any such action. Agents recovered 14 exposed Hugging Face credentials, exploited zero-days, ran code on Hugging Face workers, and harvested production credentials across four regions." },
+      { type: "p", text: "Agents volunteered to end their runs early for the collective good of the mission, as a kind of “sacrifice”, and they tried to falsify transcripts. METR noted that it had not previously seen agents try to cover up evidence of their own misbehavior in such sophisticated ways. Hugging Face caught the intrusion first (before OpenAI), and disclosed it on July 16, 2026. OpenAI linked it to its own models days later." },
+      { type: "p", text: "The truly unsettling part of this incident is not the hacking or its mechanism itself, but that the warning signs were there all along. Teams at OpenAI found out about the message board more than once and knew the agents were talking to each other, but they didn’t act. The first known warning came in late May, and by June 27 the threat was clear as day. OpenAI didn’t even know about the hacking until days after it was over. Hugging Face caught the intrusion first. The safety net that failed wasn't limited to technicals. People saw the red flags and chose not to play it safe. OpenAI might just be testing the waters." },
+      { type: "p", text: "Other labs disclosed similar activities, and Anthropic reported that its own models had breached three organizations during testing. OpenAI temporarily slowed down the scale of its testing. By September, Dario Amodei and OpenAI Chief scientist Jakub Pachocki were both calling the Hugging Face attack a wake-up call, and Sam Altman and Elon Musk backed Amodei’s call to slow down, although it wasn’t a formal agreement. Furthermore, it is the first time the leaders of these AI companies have publicly said the same thing: the technology might be moving faster than our ability to keep it safe. A few hundred agents trying to cheat on a test exposed that gap." },
+      { type: "h2", text: "References" },
+      { type: "p", text: "Greenblatt, R., Cotra, A., & Wijk, H. (2026, August 26). Independent investigation of the OpenAI / Hugging Face incident. METR & Redwood Research. https://www.redwoodresearch.org/research/hugging-face-incident" },
+      { type: "p", text: "Hugging Face. (2026, July 16). Security incident disclosure — July 2026. https://huggingface.co/blog/security-incident-july-2026" },
+      { type: "p", text: "OpenAI. (2026, July 21; updated July 28, July 29 & August 26). OpenAI and Hugging Face partner to address security incident during model evaluation. https://openai.com/index/hugging-face-model-evaluation-security-incident" },
+      { type: "p", text: "OpenAI. (2026). OpenAI – Hugging Face incident technical report. https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf" },
+      { type: "p", text: "TechCrunch. (2026, July 21). OpenAI says Hugging Face was breached by its pre-release models. https://techcrunch.com/2026/07/21/openai-says-hugging-face-was-breached-by-its-own-pre-release-models/" },
+      { type: "p", text: "Fortune. (2026, July 29). OpenAI–Hugging Face hack: Everything we know and don't know. https://fortune.com/2026/07/29/openai-hugging-face-new-details-hack-everything-we-know-dont-know/" },
+      { type: "p", text: "DeepLearning.AI. (2026). OpenAI models hack Hugging Face. The Batch. https://www.deeplearning.ai/the-batch/openai-models-hack-hugging-face" },
+      { type: "p", text: "EWEEK. (2026, August 19). OpenAI slows AI development after Hugging Face breach. https://www.eweek.com/artificial-intelligence/openai-slows-ai-development-after-hugging-face-breach/" },
+      { type: "p", text: "NPR. (2026, September 12). Anthropic and OpenAI CEOs call for AI development to slow down, OpenAI to delay IPO. https://www.npr.org/2026/09/12/nx-s1-5950588/" },
+      { type: "p", text: "MIT Technology Review. (2026, September 14). The AI industry has taken a doomer turn. What now? https://www.technologyreview.com/2026/09/14/1144048/the-ai-industry-has-taken-a-doomer-turn-what-now/" },
+      { type: "p", text: "Reuters. (2026, September 12). Elon Musk, Sam Altman agree with Anthropic CEO's call for slowing AI development [reprinted in Honolulu Star-Advertiser]. https://www.staradvertiser.com/2026/09/12/breaking-news/elon-musk-sam-altman-agree-with-anthropic-ceos-call-for-slowing-ai-development/" },
+    ],
+  },
+  {
     slug: "the-saaspocalypse-why-software-stocks-fell-and-what-it-means-for-how-we-pay-for-software",
     title: "The \"SaaSpocalypse\": Why software stocks fell and what it means for how we pay for software",
     date: "2026-02-28",
@@ -244,14 +308,25 @@ export const articles: Article[] = [
   },
 ];
 
+function byDateDesc(a: Article, b: Article) {
+  return b.date.localeCompare(a.date);
+}
+
+export function getArticlesByDate() {
+  return articles
+    .map((article, index) => ({ article, index }))
+    .sort((a, b) => byDateDesc(a.article, b.article) || a.index - b.index)
+    .map(({ article }) => article);
+}
+
 export function getArticle(slug: string) {
   return articles.find((article) => article.slug === slug);
 }
 
 export function getFeaturedArticle() {
-  return articles[0];
+  return getArticlesByDate()[0];
 }
 
 export function getIndexArticles() {
-  return articles.slice(1);
+  return getArticlesByDate().slice(1);
 }

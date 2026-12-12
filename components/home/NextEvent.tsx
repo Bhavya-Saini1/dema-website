@@ -40,10 +40,14 @@ export default function NextEvent() {
     );
   }
 
+  const showingRecap = Boolean(event.recapHref && event.recapImage);
+  const imageSrc = showingRecap ? event.recapImage! : event.image;
+  const imageAlt = showingRecap ? event.recapImageAlt ?? event.imageAlt : event.imageAlt;
+
   return (
     <aside className="lg:col-span-5 lg:col-start-8 lg:-ml-4">
       <p className="font-mono text-[0.65rem] font-bold uppercase tracking-[0.22em] text-red">
-        Next event
+        {showingRecap ? "Latest event" : "Next event"}
       </p>
 
       <div className="relative mt-3">
@@ -53,16 +57,17 @@ export default function NextEvent() {
         />
         <ParallaxMedia className="clip-chevron-tr relative rounded-none border border-navy">
           <Image
-            src={event.image}
-            alt={event.imageAlt}
-            width={event.slug === "cml-case-competition" ? 1200 : 960}
-            height={event.slug === "cml-case-competition" ? 750 : 600}
+            src={imageSrc}
+            alt={imageAlt}
+            width={960}
+            height={600}
             sizes="(min-width: 1024px) 40vw, 92vw"
-            quality={event.slug === "cml-case-competition" ? 70 : 75}
+            quality={75}
             className={`aspect-[16/10] h-auto w-full object-cover ${
-              event.slug === "red-bull-wings-club" ||
-              event.slug === "yec-workshop" ||
-              event.slug === "cml-case-competition"
+              !showingRecap &&
+              (event.slug === "red-bull-wings-club" ||
+                event.slug === "yec-workshop" ||
+                event.slug === "cml-case-competition")
                 ? "object-top"
                 : "object-center"
             }`}
@@ -80,12 +85,14 @@ export default function NextEvent() {
           >
             {event.dateLabel}
           </time>
-          <EventCountdown
-            startsAt={event.startsAt}
-            dateLabel={event.dateLabel}
-            timeLabel={event.timeLabel}
-            compact
-          />
+          {showingRecap ? null : (
+            <EventCountdown
+              startsAt={event.startsAt}
+              dateLabel={event.dateLabel}
+              timeLabel={event.timeLabel}
+              compact
+            />
+          )}
         </div>
         <h2 className="mt-3 font-sans text-xl font-bold leading-tight tracking-tight text-navy md:text-2xl">
           {event.name}
@@ -94,20 +101,31 @@ export default function NextEvent() {
           {event.place} · {event.timeLabel}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <a
-            href={event.rsvpHref}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block rounded-none border border-red bg-red px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
-          >
-            RSVP
-          </a>
-          <Link
-            href={event.href}
-            className="inline-block rounded-none border border-navy px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-navy transition-colors duration-150 hover:border-red hover:text-red"
-          >
-            Details
-          </Link>
+          {showingRecap ? (
+            <Link
+              href={event.recapHref!}
+              className="inline-block rounded-none border border-red bg-red px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
+            >
+              Recap
+            </Link>
+          ) : (
+            <>
+              <a
+                href={event.rsvpHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block rounded-none border border-red bg-red px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
+              >
+                RSVP
+              </a>
+              <Link
+                href={event.href}
+                className="inline-block rounded-none border border-navy px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-navy transition-colors duration-150 hover:border-red hover:text-red"
+              >
+                Details
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </aside>

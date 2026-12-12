@@ -80,7 +80,11 @@ export default function Home() {
   return (
     <main>
       {nextEvent ? (
-        <link rel="preload" as="image" href={nextEvent.image} />
+        <link
+          rel="preload"
+          as="image"
+          href={nextEvent.recapImage ?? nextEvent.image}
+        />
       ) : null}
       <section className="px-6 py-24 md:px-12 lg:px-16 lg:py-32">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-8">

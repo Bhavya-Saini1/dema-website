@@ -90,10 +90,10 @@ export default function RedBullWingsClubPage() {
                 <Image
                   src={redBullWingsClub.image}
                   alt={redBullWingsClub.imageAlt}
-                  width={873}
-                  height={1024}
+                  width={477}
+                  height={560}
+                  sizes="(min-width: 1024px) 80vw, 100vw"
                   className="aspect-[16/10] h-auto w-full object-cover object-top"
-                  priority
                 />
               </ParallaxMedia>
             </div>
