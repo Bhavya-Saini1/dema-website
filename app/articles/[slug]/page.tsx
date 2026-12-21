@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles, getArticle, type ArticleBlock } from "@/lib/articles";
 
@@ -8,15 +7,37 @@ type ArticlePageProps = {
   params: { slug: string };
 };
 
+// Estimated reading time (Calculated)
+function getReadingTime(blocks: ArticleBlock[]) {
+  const words = blocks
+    .map((block) => {
+      if ("text" in block) return block.text;
+      if ("items" in block) return block.items.join(" ");
+      return "";
+    })
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+// This Creates a page for each article 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
 }
 
-export function generateMetadata({ params }: ArticlePageProps): Metadata {
+// SEO metadata
+export function generateMetadata({
+  params,
+}: ArticlePageProps): Metadata {
   const article = getArticle(params.slug);
+
   if (!article) {
     return { title: "Article" };
   }
+
   return {
     title: article.title,
     description: article.dek,
@@ -40,14 +61,17 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
       card: "summary_large_image",
       title: article.title,
       description: article.dek,
-      ...(article.coverImage ? { images: [article.coverImage.src] } : {}),
+      ...(article.coverImage
+        ? { images: [article.coverImage.src] }
+        : {}),
     },
   };
 }
 
+// Article content
 function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   return (
-    <div className="mt-10 space-y-7 border-t border-navy/20 pt-10">
+    <div className="mt-10 space-y-7 border-t border-navy/20 pt-8">
       {blocks.map((block, index) => {
         const key = `${block.type}-${index}`;
 
@@ -90,8 +114,8 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
               key={key}
               className="list-disc space-y-3 pl-5 text-[1.05rem] font-light leading-8 text-navy"
             >
-              {block.items.map((item) => (
-                <li key={item}>{item}</li>
+              {block.items.map((item, itemIndex) => (
+                <li key={`${key}-${itemIndex}`}>{item}</li>
               ))}
             </ul>
           );
@@ -109,6 +133,7 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                   sizes="(max-width: 768px) 100vw, 42rem"
                 />
               </div>
+
               {block.caption ? (
                 <figcaption className="mt-3 font-mono text-[0.65rem] font-bold uppercase tracking-[0.14em] text-neutral-500">
                   {block.caption}
@@ -131,57 +156,82 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   );
 }
 
+// Individual article page
 export default function ArticlePage({ params }: ArticlePageProps) {
   const article = getArticle(params.slug);
+
   if (!article) {
     notFound();
   }
 
   const byline = article.authors.join(", ");
+  const readingTime = getReadingTime(article.body);
 
   return (
-    <main>
-      <article className="px-6 py-14 md:px-12 lg:py-20">
-        <div className="mx-auto max-w-3xl">
-          <Link
-            href="/#demalogue"
-            className="font-mono text-xs font-bold uppercase tracking-widest text-navy transition-colors duration-150 hover:text-red"
-          >
-            Demalogue
-          </Link>
+    <main className="min-h-screen bg-neutral-50">
+      <article className="px-5 pb-16 pt-6 sm:px-8 md:px-12 md:py-14 lg:py-20">
+        <div className="mx-auto max-w-5xl">
 
-          <p className="mt-8 font-mono text-[0.65rem] font-bold uppercase tracking-[0.2em] text-red">
-            {article.dateLabel} · {article.topic}
-          </p>
+          {/* READING TIME AND DATE */}
+          <div className="flex items-center justify-between gap-4 border-b border-navy/20 pb-5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-neutral-500 sm:text-sm">
+            <span>{readingTime} min read</span>
+            <span>{article.dateLabel}</span>
+          </div>
 
-          <h1 className="mt-4 font-sans text-4xl font-bold leading-[1.1] tracking-tight text-navy md:text-5xl">
+          {/* ARTICLE TITLE */}
+          <h1 className="mt-8 font-sans text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl md:mt-12 md:text-5xl">
             {article.title}
           </h1>
 
-          <p className="mt-5 font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">
-            By {byline}
-          </p>
+          {/* AUTHOR AND TOPIC */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+            <p className="text-neutral-500">
+              By {byline}
+            </p>
 
-          <p className="mt-6 text-lg font-light leading-relaxed text-neutral-600">
-            {article.dek}
-          </p>
+            <p className="text-red">
+              {article.topic}
+            </p>
+          </div>
 
+          {/* ARTICLE IMAGE */}
           {article.coverImage ? (
-            <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden border border-navy/20 bg-neutral-100">
+            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden border border-navy/20 bg-neutral-100 sm:mt-10">
               <Image
                 src={article.coverImage.src}
                 alt={article.coverImage.alt}
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 48rem"
+                sizes="(max-width: 768px) 100vw, 60rem"
               />
             </div>
           ) : null}
 
+          {/* ARTICLE BLURB */}
+          <div className="mt-7">
+            <p className="text-lg font-light leading-relaxed text-neutral-600 sm:text-xl sm:leading-9">
+              {article.dek}
+            </p>
+
+            {/* SUBSCRIBE LINK */}
+            <div className="mt-5 flex justify-end">
+              <a
+                href="https://dema-logue.beehiiv.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs font-bold uppercase tracking-wider text-navy underline underline-offset-4 transition-colors hover:text-red"
+              >
+                Subscribe to the DEMALOGUE
+              </a>
+            </div>
+          </div>
+
+          {/* ACTUAL ARTICLE TEXT */}
           <ArticleBody blocks={article.body} />
 
-          <p className="mt-14 font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">
+          {/* ARTICLE SOURCE */}
+          <p className="mt-14 border-t border-navy/20 pt-6 font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">
             Source:{" "}
             <a
               href={article.sourceUrl}
@@ -192,6 +242,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               DEMALOGUE
             </a>
           </p>
+
         </div>
       </article>
     </main>
