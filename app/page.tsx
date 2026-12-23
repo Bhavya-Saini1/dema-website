@@ -81,19 +81,8 @@ export default function Home() {
       
       <NextEvent />
 
-      <WordmarkDivider />
 
-      <div
-        className="overflow-hidden py-6"
-        aria-hidden="true"
-      >
-        <div className="flex w-max animate-marquee motion-reduce:animate-none">
-          <MarqueeCopy />
-          <MarqueeCopy />
-        </div>
-      </div>
-
-      <section id="about" className="px-6 py-24 md:px-12 lg:px-16">
+      <section id="about" className="px-6 py-12 md:px-12 lg:px-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-8">
           <h2 className="font-sans text-5xl font-light leading-[0.9] tracking-tight text-navy md:text-6xl lg:col-span-5 lg:text-7xl">
             About the club
