@@ -7,6 +7,7 @@ type EventCountdownProps = {
   dateLabel: string;
   timeLabel: string;
   compact?: boolean;
+  textColor?: string;
 };
 
 function pad(value: number) {
@@ -27,6 +28,7 @@ export default function EventCountdown({
   dateLabel,
   timeLabel,
   compact = false,
+  textColor,
 }: EventCountdownProps) {
   const [now, setNow] = useState<number | null>(null);
 
@@ -47,14 +49,15 @@ export default function EventCountdown({
   const typeClass = compact
     ? "font-mono text-xs font-bold tabular-nums tracking-widest text-navy"
     : "font-mono text-sm font-bold tabular-nums tracking-widest text-navy";
+  const textStyle = textColor ? { color: textColor } : undefined;
 
   if (!startsAt) {
-    return <p className={typeClass}>Date TBA</p>;
+    return <p className={typeClass} style={textStyle}>Date TBA</p>;
   }
 
   if (now === null) {
     return (
-      <p className={typeClass}>
+      <p className={typeClass} style={textStyle}>
         {compact ? timeLabel : `${dateLabel} · ${timeLabel}`}
       </p>
     );
@@ -63,15 +66,15 @@ export default function EventCountdown({
   const remaining = new Date(startsAt).getTime() - now;
 
   if (remaining <= 0) {
-    return <p className={typeClass}>Event recap soon!</p>;
+    return <p className={typeClass} style={textStyle}>Event recap soon!</p>;
   }
 
   const { days, hours, minutes, seconds } = splitRemaining(remaining);
 
   return (
-    <p className={typeClass}>
+    <p className={typeClass} style={textStyle}>
       <span>{days}D</span>
-      <span className="mx-2 text-red">/</span>
+      <span className={textColor ? "mx-2" : "mx-2 text-red"}>/</span>
       <span>
         {pad(hours)}:{pad(minutes)}:{pad(seconds)}
       </span>

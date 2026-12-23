@@ -78,54 +78,8 @@ export default function Home() {
   return (
     <main>
       <Hero />
-
-      <section className="px-6 py-24 md:px-12 lg:px-16 lg:py-32">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-8">
-          <header className="lg:col-span-7">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-red">
-              University of Toronto Mississauga
-            </p>
-            <h1 className="mt-6 font-sans text-[clamp(4.5rem,14vw,9rem)] font-light leading-[0.85] tracking-tight text-navy">
-              DEMA
-            </h1>
-            <p className="mt-10 max-w-xl text-2xl font-bold leading-snug text-navy md:text-3xl">
-              The student club for Digital Enterprise Management at UTM.
-            </p>
-            <p className="mt-6 max-w-lg text-lg font-light leading-relaxed text-neutral-600">
-              DEMA is the student club for Digital Enterprise Management at UTM.
-              In 2024, DEMA received the 2023-2024 Club Excellence Award.
-            </p>
-            <div className="mt-12 flex flex-wrap gap-4">
-              <a
-                href="#join"
-                className="rounded-none border border-red bg-red px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
-              >
-                Join the club
-              </a>
-              <a
-                href={social.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="DEMA on Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-navy bg-transparent text-navy transition-colors duration-150 hover:bg-navy hover:text-neutral-50"
-              >
-                <InstagramIcon className="h-5 w-5" />
-              </a>
-              <a
-                href={social.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="DEMA on LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-navy bg-transparent text-navy transition-colors duration-150 hover:bg-navy hover:text-neutral-50"
-              >
-                <LinkedInIcon className="h-5 w-5" />
-              </a>
-            </div>
-          </header>
-
-          <NextEvent />
-        </div>
-      </section>
+      
+      <NextEvent />
 
       <WordmarkDivider />
 
