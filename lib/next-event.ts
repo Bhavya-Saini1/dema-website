@@ -2,7 +2,7 @@ export const nextEvent = {
   slug: "dem-soiree",
   href: "/events/dem-soiree",
   text_color: "#ffffff", // this overlays on the image, so make sure it contrasts the iamge
-  name: "DEM Case Competition", // try to keep this short, as it will be displayed in a large font
+  name: "DEM Case Competition", // try to keep this short, as it will be displayed in a large font under 20 chars
   startsAt: "2026-09-30T19:00:00-04:00",
   dateLabel: "30 SEP 2026",
   weekdayLabel: "Wednesday",
