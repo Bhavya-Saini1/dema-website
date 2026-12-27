@@ -247,15 +247,21 @@ export const TOPICS = [
   "GenZ", 
   "Student Growth", 
   "AI Skills",
+  " DEMA Community",
 ] as const;
 export type Topic = (typeof TOPICS)[number];
 
-// Sorting the articles to newest first order 
-export function getPublishedArticles(): Article[] {
-  return [...articles].sort((a, b) => {
-    const byDate = b.date.localeCompare(a.date);
-    if (byDate !== 0) return byDate; 
-    return 0;
-  }); 
-}
+// Estimated reading time is calculated based on the number of words in the article body, assuming an average reading speed of 200 words per minute.
 
+const WORDS_PER_MINUTE = 200;
+
+// counts the words in every text and list block and round it up to whole minutes
+export function getReadingTime(article: Article): number {
+  const text = article.body.map((block) => {
+    if (block.type === "image") return ""; // for images 
+    if (block.type ==="list") return block.items.join(" "); 
+    return block.text; 
+  }).join(" "); 
+  const words = text.split(/\s+/).filter(Boolean).length; 
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+}
