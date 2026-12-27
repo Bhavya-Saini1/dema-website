@@ -247,7 +247,7 @@ export const TOPICS = [
   "GenZ", 
   "Student Growth", 
   "AI Skills",
-  " DEMA Community",
+  "DEMA Community",
 ] as const;
 export type Topic = (typeof TOPICS)[number];
 
