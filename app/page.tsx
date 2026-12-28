@@ -146,12 +146,20 @@ export default function Home() {
         </li>
       ))}
     </ul>
-    <a
-      href="/team"
-      className="mt-8 inline-block rounded-2xl border border-red bg-red px-6 py-3 text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
-    >
-      Meet the team
-    </a>
+    <div className="mt-8 flex flex-wrap gap-4">
+      <a
+        href="#join"
+        className="inline-block rounded-2xl border border-red bg-red px-6 py-3 text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
+      >
+        Join the club
+      </a>
+      <a
+        href="/team"
+        className="inline-block rounded-2xl border border-navy px-6 py-3 text-xs font-bold uppercase tracking-widest text-navy transition-colors duration-150 hover:bg-navy hover:text-neutral-50"
+      >
+        Meet the team
+      </a>
+    </div>
   </div>
   </section>
 
