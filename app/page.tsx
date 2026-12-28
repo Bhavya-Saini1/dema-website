@@ -74,6 +74,29 @@ function MarqueeCopy() {
   );
 }
 
+const REASONS = [
+  {
+    title: "Meet the industry",
+    text: "Talk to professionals at events like our Deloitte networking and mentorship session.",
+    icon: "M4 8h16v11H4z M9 8V5h6v3 M4 13h16",
+  },
+  {
+    title: "Prove your skills",
+    text: "Take on other students in case competitions like DEMA x CML.",
+    icon: "M7 4h10v6a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 15v5 M8 20h8",
+  },
+  {
+    title: "Learn by doing",
+    text: "Join workshops like From Problems to Products, run with the Young Entrepreneur Conference.",
+    icon: "M9 15.2a6 6 0 1 1 6 0V18H9z M10 21h4",
+  },
+  {
+    title: "Find your people",
+    text: "Make friends across programs at events throughout the year.",
+    icon: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 19a6 6 0 0 1 12 0 M16 5.5a3 3 0 0 1 0 5 M17.5 14a6 6 0 0 1 3.5 5",
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -83,27 +106,54 @@ export default function Home() {
 
 
       <section id="about" className="px-6 py-12 md:px-12 lg:px-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-8">
-          <h2 className="font-sans text-5xl font-light leading-[0.9] tracking-tight text-navy md:text-6xl lg:col-span-5 lg:text-7xl">
-            About the club
-          </h2>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-base font-light leading-relaxed text-navy md:text-lg">
-              DEMA bridges the gap between talented students and industry by
-              providing opportunities across business, technology, design, and
-              innovation. Members attend recruiting events, technical workshops,
-              design reviews, and case competitions that put coursework next to
-              professional practice at the University of Toronto Mississauga.
-            </p>
-            <a
-              href="/team"
-              className="mt-10 inline-block rounded-none border border-red bg-red px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
-            >
-              MEET THE TEAM
-            </a>
-          </div>
-        </div>
-      </section>
+  <div className="mx-auto max-w-7xl">
+    <h2 className="font-sans text-4xl font-bold tracking-tight text-red md:text-5xl">
+      Why join DEMA?
+    </h2>
+        <ul className="mt-5 flex flex-wrap gap-3">
+        <li className="rounded-full bg-red px-4 py-2 text-sm font-bold text-neutral-50">
+          Club of the Year 2024
+        </li>
+        <li className="rounded-full bg-red px-4 py-2 text-sm font-bold text-neutral-50">
+          Club Excellence Award 2025 &amp; 2026
+        </li>
+      </ul>
+      <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-navy md:text-lg">
+        DEMA connects UTM students with industry across business, technology, design,
+        and innovation.
+      </p>
+    <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {REASONS.map((reason) => (
+        <li key={reason.title} className="rounded-2xl border border-navy p-6">
+
+          < svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="mb-4 h-8 w-8 text-red"
+          >
+            < path d={reason.icon} />
+          </svg>
+
+          <h3 className="text-xl font-bold text-navy">{reason.title}</h3>
+          <p className="mt-3 font-light leading-relaxed text-navy">
+            {reason.text}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <a
+      href="/team"
+      className="mt-8 inline-block rounded-2xl border border-red bg-red px-6 py-3 text-xs font-bold uppercase tracking-widest text-neutral-50 transition-colors duration-150 hover:border-red-dark hover:bg-red-dark"
+    >
+      Meet the team
+    </a>
+  </div>
+  </section>
 
       <EventsPreview />
 
