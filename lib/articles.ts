@@ -220,6 +220,17 @@ export const articles: Article[] = [
   },
 ];
 
+function byDateDesc(a: Article, b: Article) {
+  return b.date.localeCompare(a.date);
+}
+
+export function getArticlesByDate() {
+  return articles
+     .map((article, index) => ({article, index})) 
+     .sort((a, b) => byDateDesc(a.article, b.article) || a.index - b.index)
+     .map(({ article }) => article);
+}
+
 export function getArticle(slug: string) {
   return articles.find((article) => article.slug === slug);
 }
